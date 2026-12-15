@@ -27,7 +27,6 @@ a{color:inherit;text-decoration:none}
 .logo{display:block;aspect-ratio:400/364;background:var(--logo) center/contain no-repeat;flex-shrink:0}
 #classe1{--c:#c8101a}#classe2{--c:#0b7a5b}#classe3{--c:#5b3cc4}#classe4{--c:#b35300}#etat-major{--c:#1d5c86}
 
-/* Connexion */
 #login-screen{position:fixed;inset:0;z-index:100;display:flex;padding:24px;background:var(--navy);overflow:auto}
 .login-card{margin:auto;width:min(940px,100%);display:grid;grid-template-columns:1.05fr 1fr;border-radius:6px;overflow:hidden;background:var(--surface);border:1px solid rgba(255,255,255,.14)}
 .login-brand{background:#00283f;color:#fff;border-right:6px solid var(--red);padding:48px 36px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:24px}
@@ -56,7 +55,6 @@ input[type=file]::file-selector-button{margin-right:12px;padding:7px 12px;border
 .ghost:hover,.small-btn:hover{border-color:var(--accent)}
 .small-btn{flex-shrink:0;padding:0 12px;font-weight:600;font-size:.9rem}
 
-/* Navigation */
 #topbar{flex-shrink:0;background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:10px 24px}
 .brand{display:flex;align-items:center;gap:10px}
 .brand .logo{width:48px}
@@ -77,7 +75,6 @@ nav{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;padding:3px}
 #topbar .ghost{background:rgba(255,255,255,.08);border-color:transparent;color:#fff}
 #topbar .ghost:hover{background:var(--red)}
 
-/* Contenu */
 #main-view{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column}
 section.content{flex:1;overflow-y:auto;padding:24px 28px 56px}
 .tab-content{display:none;max-width:1120px;margin:0 auto}
@@ -111,7 +108,6 @@ section.content{flex:1;overflow-y:auto;padding:24px 28px 56px}
 .del{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--muted);cursor:pointer}
 .del:hover{background:var(--red);border-color:var(--red);color:#fff}
 
-/* Lecteur */
 #player{width:min(980px,94vw);padding:0;border:0;border-radius:6px;background:#0b1217;color:#fff;overflow:hidden}
 #player::backdrop{background:rgba(5,10,14,.88)}
 .player-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px}
@@ -122,7 +118,6 @@ section.content{flex:1;overflow-y:auto;padding:24px 28px 56px}
 #player-img{display:block;max-width:100%;max-height:78dvh;margin:0 auto}
 #player-error{margin:0;padding:14px 16px}
 
-/* Administration : 3 cases */
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:220px;padding:28px 24px;text-align:left;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
 .tile:nth-child(2){--c:#c8101a}.tile:nth-child(3){--c:#0b7a5b}
@@ -186,7 +181,6 @@ section.content{flex:1;overflow-y:auto;padding:24px 28px 56px}
 .delete-user:disabled{visibility:hidden}
 .no-user{text-align:center;color:var(--muted)}
 
-/* Menu à gauche */
 @media(min-width:861px){
   body.layout-left{flex-direction:row}
   body.layout-left #topbar{width:250px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:20px;padding:20px 14px;overflow-y:auto}
@@ -221,7 +215,6 @@ section.content{flex:1;overflow-y:auto;padding:24px 28px 56px}
 }
 @media(prefers-reduced-motion:reduce){.thumb img,.tile em i,.card{transition:none}}
 
-/* ===== Version 4 : style riche ===== */
 :root{--bg:#eef1f6;--line:#e1e5ee;--shadow:0 1px 2px rgba(10,30,50,.05),0 12px 32px rgba(10,30,50,.09);--shadow-lg:0 26px 50px rgba(10,30,50,.18)}
 html[data-theme=dark]{--bg:#0a1118;--surface:#131c26;--sunk:#1c2834;--line:#243241;--shadow:0 12px 32px rgba(0,0,0,.4);--shadow-lg:0 26px 50px rgba(0,0,0,.55)}
 body{background:radial-gradient(1200px 500px at 100% -10%,color-mix(in srgb,var(--red) 7%,transparent),transparent 70%),var(--bg)}
@@ -285,7 +278,6 @@ body.layout-left #topbar{border-right:0}
 @media(max-width:860px){.hero{border-radius:20px;padding:26px 22px}.hero::after{font-size:10rem}.login-card{border-radius:20px}.login-brand::before{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ===== Version 5 : façon plateforme de streaming ===== */
 ::selection{background:var(--red);color:#fff}
 *{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent}
 #login-screen{overflow:hidden}
