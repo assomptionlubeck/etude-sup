@@ -319,6 +319,56 @@ body.layout-left #topbar{box-shadow:6px 0 30px rgba(0,0,0,.18);z-index:2}
 .tile{min-height:250px}
 .tile b{font-size:1.6rem}
 @media(max-width:860px){.hero{min-height:230px}.card.is-media{min-height:240px}}
+/* ---------- Animation de bienvenue ---------- */
+#welcome{position:fixed;inset:0;z-index:300;overflow:hidden;color:#fff;font-family:'Figtree',system-ui,sans-serif}
+#welcome .strips{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}
+#welcome .strips i{background:#00283f;border-bottom:10px solid var(--k);box-shadow:0 0 0 1px #00283f;transition:transform .95s cubic-bezier(.76,0,.24,1) calc(var(--n)*.1s)}
+#welcome.out .strips i{transform:translateY(-104%)}
+#welcome .w-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center;overflow:hidden;transition:opacity .45s}
+#welcome.out .w-in,#welcome.out .w-skip{opacity:0;pointer-events:none}
+#welcome .w-in::before,#welcome .w-in::after{content:"";position:absolute;width:560px;height:560px;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 12s ease-in-out infinite alternate}
+#welcome .w-in::before{background:#0d6aa0;top:-180px;left:-140px}
+#welcome .w-in::after{background:#a3101a;bottom:-200px;right:-140px;animation-delay:-6s}
+#welcome .w-in>*{position:relative;z-index:1}
+.w-logo{width:104px;margin-bottom:16px;filter:drop-shadow(0 12px 28px rgba(0,0,0,.45));animation:wlogo .9s cubic-bezier(.2,1.4,.4,1) .15s both}
+.w-logo::before,.w-logo::after{content:"";position:absolute;inset:-22px;border-radius:50%;border:2px solid rgba(255,255,255,.35);animation:ripple 2.4s ease-out .6s infinite}
+.w-logo::after{animation-delay:1.8s}
+.w-hello,.w-name{display:flex;justify-content:center;flex-wrap:wrap;font-family:var(--title);font-weight:800;line-height:1;letter-spacing:-.02em}
+.w-hello{font-size:clamp(1.7rem,4vw,2.7rem);font-weight:600;color:#bdd0dc}
+.w-name{font-size:clamp(3.4rem,12vw,8.5rem);text-shadow:0 10px 40px rgba(0,0,0,.35)}
+.w-hello span,.w-name span,.w-sub span{display:inline-block;animation:wrise .8s cubic-bezier(.2,.9,.2,1) calc(.7s + var(--i)*.055s) both}
+.w-name span{animation-delay:calc(1.1s + var(--i)*.07s)}
+.w-bar{width:min(280px,55vw);height:5px;margin:16px 0 10px;border-radius:9px;background:linear-gradient(90deg,#c8101a,#0b7a5b,#5b3cc4,#b35300);transform-origin:left;animation:wbar .9s cubic-bezier(.7,0,.2,1) 2s both}
+.w-sub{max-width:30ch;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .35em;font-size:clamp(1.05rem,2.6vw,1.7rem);color:#d7e5ee}
+.w-sub span{animation-delay:calc(2.2s + var(--i)*.1s)}
+.w-skip{position:absolute;right:22px;bottom:22px;z-index:2;padding:8px 18px;border:1px solid rgba(255,255,255,.3);border-radius:99px;background:rgba(255,255,255,.1);color:#fff;font:inherit;cursor:pointer;animation:wfade .5s .8s both;transition:opacity .3s}
+.w-skip:hover{background:rgba(255,255,255,.2)}
+@keyframes wrise{from{opacity:0;translate:0 60%;rotate:6deg;filter:blur(8px)}}
+@keyframes wlogo{from{opacity:0;scale:.3;rotate:-12deg}}
+@keyframes ripple{from{scale:.7;opacity:.8}to{scale:2.1;opacity:0}}
+@keyframes wbar{from{scale:0 1}}
+@keyframes wfade{from{opacity:0}}
+/* ---------- Pages de classe ---------- */
+.class-hero{min-height:270px}
+.class-hero h3{font-size:clamp(3rem,8vw,6.2rem);line-height:.95;max-width:none}
+.chip-class{display:inline-flex;align-items:center;gap:8px;padding:5px 16px 5px 5px;margin-bottom:16px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);font-weight:600}
+.chip-class .crest{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--c);box-shadow:none}
+.toolbar{position:sticky;top:10px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px;padding:12px 14px;border-radius:18px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin-right:auto}
+.fchip{padding:8px 14px;border:0;border-radius:99px;background:var(--sunk);color:var(--ink);font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;transition:background .15s}
+.fchip b{margin-left:6px;opacity:.6;font-weight:700}
+.fchip:hover{background:color-mix(in srgb,var(--c) 18%,var(--sunk))}
+.fchip.on{background:var(--c);color:#fff}
+.toolbar .search{flex:0 1 220px;padding:9px 16px;border-radius:99px}
+.toolbar .small-btn{height:38px;padding:0 16px;border-radius:99px}
+.meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.when{font-size:.8rem;color:var(--muted)}
+.fresh{padding:2px 9px;border-radius:99px;background:var(--red);color:#fff;font-size:.72rem;font-weight:800}
+.card.is-media .when{color:rgba(255,255,255,.78)}
+.card.is-media .fresh{background:#fff;color:var(--red)}
+.empty i{display:block;margin-bottom:14px;font-size:2.4rem;color:var(--c);opacity:.7}
+.results.re .cardwrap{animation:none!important}
+@media(max-width:860px){.toolbar{position:static}.toolbar .search{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -457,13 +507,19 @@ const poster = url => {
 };
 
 function cardHtml(c) {
-  const photo = c.type === 'photo';
-  const video = !photo && (c.type === 'video' || !!embedUrl(c.url) || isVideoFile(c.url));
-  const media = video || photo;
+const kindOf = c => c.type === 'photo' ? 'photo' : (c.type === 'video' || !!embedUrl(c.url) || isVideoFile(c.url)) ? 'video' : 'lien';
+const ago = c => {
+  const t = parseInt(c.id, 36); if (!(t > 1e12)) return '';
+  const d = Math.floor((Date.now() - t) / 864e5);
+  return d < 1 ? "Aujourd'hui" : d === 1 ? 'Hier' : d < 7 ? `Il y a ${d} jours` : new Date(t).toLocaleDateString('fr-FR', {day:'numeric', month:'long'});
+};
+
+  const k = kindOf(c), photo = k === 'photo', video = k === 'video', media = photo || video;
   const img = photo ? c.url : video ? poster(c.url) : '';
   const top = media ? `<div class="thumb">${img ? `<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}${video ? '<span class="play"><i class="fas fa-play"></i></span>' : ''}</div>` : '';
-  const kind = photo ? 'Photo' : video ? 'Vidéo' : 'Lien';
-  const inner = `${top}<div class="card-body"><span class="kind">${kind}</span><h3>${esc(c.title)}</h3>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}</div>`;
+  const t = parseInt(c.id, 36), fresh = t > 1e12 && Date.now() - t < 7 * 864e5;
+  const meta = `<div class="meta"><span class="kind">${{photo:'Photo', video:'Vidéo', lien:'Lien'}[k]}</span>${fresh ? '<span class="fresh">Nouveau</span>' : ''}<span class="when">${ago(c)}</span></div>`;
+  const inner = `${top}<div class="card-body">${meta}<h3>${esc(c.title)}</h3>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}</div>`;
   const box = media
     ? `<div class="card is-media${photo?' is-photo':''}" role="button" tabindex="0" data-id="${esc(c.id)}">${inner}</div>`
     : `<a class="card is-link" href="${esc(c.url)}" target="_blank" rel="noopener">${inner}<i class="fas fa-arrow-up-right-from-square go" aria-hidden="true"></i></a>`;
@@ -550,6 +606,8 @@ function accessPanelHtml() {
   return `<div class="panel">
       <h3>Créer un accès</h3>
       <p class="hint">Un professeur ne voit que sa classe : cochez-en une seule.</p>
+      <label for="new-first">Prénom</label>
+      <input type="text" id="new-first" class="field" autocomplete="off" placeholder="Utilisé pour le message de bienvenue">
       <div class="row2">
         <div><label for="new-user">Identifiant</label>
           <input type="text" id="new-user" class="field" autocomplete="off" autocapitalize="none"></div>
@@ -609,26 +667,50 @@ function openPane(name) {
   contentEl.scrollTop = 0;
 }
 
+const view = {};
+const sortLabel = s => s === 'new' ? '<i class="fas fa-arrow-down-wide-short"></i> Plus récent' : '<i class="fas fa-arrow-up-wide-short"></i> Plus ancien';
+function classGrid(id) {
+  const v = view[id], q = v.q.trim().toLowerCase();
+  const all = cards.filter(c => c.tab === id || (c.tab === 'all' && CLASS_IDS.includes(id)));
+  const list = all.filter(c => (v.f === 'all' || kindOf(c) === v.f) && (!q || (c.title + ' ' + (c.desc || '')).toLowerCase().includes(q)));
+  if (v.s === 'new') list.reverse();
+  return list.length ? `<div class="grid">${list.map(cardHtml).join('')}</div>`
+    : `<div class="empty"><i class="fas fa-folder-open"></i><p>${all.length ? 'Aucun résultat. Essayez un autre filtre.' : "Rien n'a encore été publié pour cette classe. Revenez bientôt !"}</p></div>`;
+}
+function setView(id, key, val) {
+  const v = view[id]; v[key] = val;
+  const root = document.getElementById(id), res = root.querySelector('.results');
+  res.classList.add('re'); res.innerHTML = classGrid(id);
+  root.querySelectorAll('.fchip').forEach(b => b.classList.toggle('on', b.dataset.f === v.f));
+  root.querySelector('.sort').innerHTML = sortLabel(v.s);
+}
 function renderTabs() {
   contentEl.innerHTML = Object.entries(TABS).map(([id, t]) => {
-    const list = cards.filter(c => c.tab === id || (c.tab === "all" && CLASS_IDS.includes(id)));
-    const admin = id === "etat-major";
-    const grid = list.length
-      ? `<div class="grid">${[...list].reverse().map(cardHtml).join('')}</div>`
-      : `<p class="empty">${admin ? 'Aucune ressource pour le moment.' : 'Rien n\'a encore été publié pour cette classe. Revenez bientôt !'}</p>`;
-    const nb = k => list.filter(c => (c.type || 'lien') === k).length;
-    const count = list.length ? [['video','vidéo'],['photo','photo'],['lien','lien']].map(([k,w]) => [nb(k), w]).filter(x => x[0]).map(([v,w]) => `<span class="stat"><b>${v}</b> ${w}${v > 1 ? 's' : ''}</span>`).join('') : '';
-    const cover = admin ? null : [...list].reverse().find(c => c.type === 'photo');
-    const hero = `<div class="hero${cover ? ' has-cover' : ''}" data-letter="${admin ? '' : short(id)}"${cover ? ` style="--cover:url('${esc(cover.url)}')"` : ''}>
-      <div><h3>${admin ? (isProf() ? 'Publier pour ma classe' : t.title) : t.intro}</h3>${admin ? `<p>${t.intro}</p>` : count ? `<p>${count}</p>` : ''}</div>
-      ${!admin && list.length ? '<input type="search" class="field search" placeholder="Rechercher" aria-label="Rechercher" oninput="filterCards(this)">' : ''}</div>`;
-    return `<div id="${id}" class="tab-content ${id === currentTab ? 'active' : ''}">
-      <p class="greet">Bonjour ${esc(me ? me.user : '')}</p>${hero}${admin ? adminHtml(grid) : grid}</div>`;
+    const list = cards.filter(c => c.tab === id || (c.tab === 'all' && CLASS_IDS.includes(id)));
+    const admin = id === 'etat-major';
+    const nb = k => list.filter(c => kindOf(c) === k).length;
+    const count = [['video','vidéo'],['photo','photo'],['lien','lien']].map(([k, w]) => [nb(k), w]).filter(x => x[0]).map(([n, w]) => `<span class="stat"><b>${n}</b> ${w}${n > 1 ? 's' : ''}</span>`).join('');
+    let body;
+    if (admin) {
+      const grid = list.length ? `<div class="grid">${[...list].reverse().map(cardHtml).join('')}</div>` : '<p class="empty">Aucune ressource pour le moment.</p>';
+      body = `<div class="hero" data-letter=""><div><h3>${isProf() ? 'Publier pour ma classe' : t.title}</h3><p>${t.intro}</p></div></div>` + adminHtml(grid);
+    } else {
+      const v = view[id] = view[id] || {f:'all', q:'', s:'new'};
+      const cover = [...list].reverse().find(c => c.type === 'photo');
+      const nick = t.intro.replace(t.title, '').trim() || t.title;
+      const hero = `<div class="hero class-hero${cover ? ' has-cover' : ''}" data-letter="${short(id)}"${cover ? ` style="--cover:url('${esc(cover.url)}')"` : ''}><div><span class="chip-class"><i class="crest" aria-hidden="true">${short(id)}</i>${t.title}</span><h3>${esc(nick)}</h3>${count ? `<p>${count}</p>` : ''}</div></div>`;
+      const chips = [['all','Tout'],['video','Vidéos'],['photo','Photos'],['lien','Liens']].map(([k, n]) => {
+        const c = k === 'all' ? list.length : nb(k);
+        return c || k === 'all' ? `<button type="button" class="fchip${v.f === k ? ' on' : ''}" data-f="${k}" onclick="setView('${id}','f','${k}')">${n}<b>${c}</b></button>` : '';
+      }).join('');
+      const bar = list.length ? `<div class="toolbar"><div class="fchips">${chips}</div><input type="search" class="field search" placeholder="Rechercher" aria-label="Rechercher" value="${esc(v.q)}" oninput="setView('${id}','q',this.value)"><button type="button" class="small-btn sort" onclick="setView('${id}','s',view['${id}'].s === 'new' ? 'old' : 'new')">${sortLabel(v.s)}</button></div>` : '';
+      body = hero + bar + `<div class="results">${classGrid(id)}</div>`;
+    }
+    return `<div id="${id}" class="tab-content ${id === currentTab ? 'active' : ''}"><p class="greet">Bonjour ${esc(me ? (me.prenom || me.user) : '')}</p>${body}</div>`;
   }).join('');
   renderUserList();
   renderNewClasses();
 }
-
 function filterCards(input) {
   const q = input.value.trim().toLowerCase();
   input.closest('.tab-content').querySelectorAll('.cardwrap').forEach(el =>
@@ -689,7 +771,7 @@ function checkLogin() {
     localStorage.setItem('doj_user', f.user);
     localStorage.setItem('doj_pass', f.pass);
     localStorage.removeItem('manual_logout');
-    showApp(f);
+    showApp(f, true);
   } else document.getElementById('login-error').classList.remove('hidden');
 }
 ['username','password'].forEach(id =>
@@ -701,12 +783,44 @@ function checkAutoLogin() {
   if (u && p) { const f = users.find(x => x.user === u && x.pass === p); if (f) showApp(f); }
 }
 
-function showApp(f) {
+function showWelcome(f) {
+  document.getElementById('welcome')?.remove();
+  const raw = (f.prenom || '').trim();
+  const first = raw || f.user.split(/[\s._@-]+/)[0] || f.user;
+  const name = first.charAt(0).toUpperCase() + (raw ? first.slice(1) : first.slice(1).toLowerCase());
+  const letters = t => [...t].map((c, i) => `<span style="--i:${i}">${esc(c)}</span>`).join('');
+  const words = "Bienvenue sur le site des études supérieures de Lübeck".split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join('');
+  const el = document.createElement('div');
+  el.id = 'welcome'; el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-label', `Bonjour ${name}, bienvenue sur le site des études supérieures de Lübeck`);
+  el.innerHTML = `<div class="strips">${['#c8101a','#0b7a5b','#5b3cc4','#b35300'].map((k, n) => `<i style="--k:${k};--n:${n}"></i>`).join('')}</div>
+    <div class="w-in"><div class="logo w-logo"></div><div class="w-hello" aria-hidden="true">${letters('Bonjour')}</div><div class="w-name" aria-hidden="true">${letters(name)}</div><div class="w-bar"></div><p class="w-sub" aria-hidden="true">${words}</p></div>
+    <button type="button" class="w-skip">Passer</button>`;
+  document.body.appendChild(el);
+  let done = false;
+  const onKey = e => { if (e.key === 'Escape') end(); };
+  function end() {
+    if (done) return; done = true;
+    document.removeEventListener('keydown', onKey);
+    el.classList.add('out');
+    const t = currentTab && document.getElementById(currentTab);
+    if (t) { t.classList.remove('active'); void t.offsetWidth; t.classList.add('active'); }
+    setTimeout(() => el.remove(), 1700);
+  }
+  el.addEventListener('click', end);
+  document.addEventListener('keydown', onKey);
+  setTimeout(end, matchMedia('(prefers-reduced-motion: reduce)').matches ? 1500 : 4600);
+  try { sessionStorage.setItem('welcomed', '1'); } catch (e) {}
+}
+
+function showApp(f, fresh) {
   me = f;
+  let seen = false; try { seen = !!sessionStorage.getItem('welcomed'); } catch (e) {}
+  if (fresh || !seen) showWelcome(f);
   document.getElementById('login-screen').classList.add('hidden');
   document.getElementById('topbar').classList.remove('hidden');
   document.getElementById('main-view').classList.remove('hidden');
-  document.getElementById('user-display').innerText = f.user;
+  document.getElementById('user-display').innerText = f.prenom || f.user;
   document.getElementById('role-display').innerText = f.role;
   document.querySelector('.nav-item[data-tab="etat-major"] span').innerText = isProf() ? 'Publier' : 'Administration';
   const ok = allowedTabs(f);
@@ -851,23 +965,23 @@ function renderUserList() {
   document.getElementById('user-count').innerText = users.length;
   const q = document.getElementById('user-search').value.trim().toLowerCase();
   const rows = users.map((u, i) => {
-    if (!u.user.toLowerCase().includes(q)) return '';
+    if (!(u.user + ' ' + (u.prenom || '')).toLowerCase().includes(q)) return '';
     const cls = u.classes || CLASS_IDS;
     return `<div class="user-row">
-      <div class="initial" aria-hidden="true">${esc(u.user.charAt(0))}</div>
-      <div class="user-name"><b>${esc(u.user)}</b><span>${esc(u.role)}</span></div>
+      <div class="initial" aria-hidden="true">${esc((u.prenom || u.user).charAt(0))}</div>
+      <div class="user-name"><b>${esc(u.prenom || u.user)}</b><span>${esc(u.user)} · ${esc(u.role)}</span></div>
       <div class="toggles">${CLASS_IDS.map(id => `<label class="choice" title="${TABS[id].title}"><input type="checkbox" aria-label="${TABS[id].title}" ${cls.includes(id)?'checked':''} onchange="toggleClass(${i},'${id}',this.checked)"><span>${short(id)}</span></label>`).join('')}</div>
+      <button type="button" class="link-btn" onclick="editFirst(${i})">Prénom</button>
       <button type="button" class="delete-user" onclick="deleteUser(${i})" ${u === me ? 'disabled' : ''}>Supprimer</button>
     </div>`;
   }).join('');
   el.innerHTML = rows || '<p class="no-user">Aucun compte trouvé.</p>';
 }
-async function toggleClass(i, id, on) {
+async function editFirst(i) {
   if (!can(ACCESS_MANAGER_ROLES)) return;
-  const set = new Set(users[i].classes || CLASS_IDS);
-  if (users[i].role === 'Professeur' && on) set.clear();
-  on ? set.add(id) : set.delete(id);
-  users[i].classes = CLASS_IDS.filter(x => set.has(x));
+  const v = prompt('Prénom de ' + users[i].user + ' :', users[i].prenom || '');
+  if (v === null) return;
+  users[i].prenom = v.trim();
   await syncDB();
   renderUserList();
 }
@@ -890,7 +1004,7 @@ function printAccess(mode) {
       <article class="slip">
         <header><div class="logo"></div><div><b>Assomption Lübeck</b><span>Espace Études</span></div></header>
         <div class="body">
-          <h2>Bienvenue !</h2>
+          <h2>Bienvenue${u.prenom ? ' ' + esc(u.prenom) : ''} !</h2>
           <p>Voici vos accès personnels pour vous connecter :</p>
           <div class="ids">
             <div><small>Identifiant</small><span class="mono">${esc(u.user)}</span></div>
@@ -939,36 +1053,49 @@ function printAccess(mode) {
 
 async function createUser() {
   if (!can(ACCESS_MANAGER_ROLES)) return;
+  const prenom = document.getElementById('new-first').value.trim();
   const u = document.getElementById('new-user').value.trim();
   const p = document.getElementById('new-pass').value.trim();
   const r = document.querySelector('input[name="new-role"]:checked').value;
   const classes = [...document.querySelectorAll('#new-classes input:checked')].map(x => x.value);
+  if (!prenom) return setAccessStatus("Le prénom est obligatoire.", true);
   if (!u || !p) return setAccessStatus("L'identifiant et le mot de passe sont obligatoires.", true);
   if (r === 'Professeur' && classes.length !== 1) return setAccessStatus("Un professeur doit avoir exactement une classe.", true);
   if (users.some(x => x.user.toLowerCase() === u.toLowerCase())) return setAccessStatus("Cet identifiant existe déjà.", true);
   const button = document.getElementById('u-add');
-  const account = { user: u, pass: p, role: r, classes };
+  const account = { user: u, pass: p, role: r, classes, prenom };
   button.disabled = true;
   users.push(account);
   if (await syncDB()) {
     renderUserList();
+    document.getElementById('new-first').value = '';
     document.getElementById('new-user').value = '';
     document.getElementById('new-pass').value = '';
     showPassword(false);
-    setAccessStatus(`Compte « ${u} » créé.`);
+    setAccessStatus(`Compte « ${prenom} » créé.`);
   } else {
     users = users.filter(x => x !== account);
     setAccessStatus("Le compte n'a pas été enregistré. Réessayez.", true);
   }
   button.disabled = false;
 }
+  
 async function deleteUser(i) {
   if (!can(ACCESS_MANAGER_ROLES) || !confirm("Supprimer ce compte ?")) return;
-  users.splice(i, 1);
+  const [removed] = users.splice(i, 1);
+  if (!(await syncDB())) users.splice(i, 0, removed);
+  renderUserList();
+}
+async function toggleClass(i, id, on) {
+  if (!can(ACCESS_MANAGER_ROLES)) return;
+  const set = new Set(users[i].classes || CLASS_IDS);
+  if (users[i].role === 'Professeur' && on) set.clear();
+  on ? set.add(id) : set.delete(id);
+  users[i].classes = CLASS_IDS.filter(x => set.has(x));
   await syncDB();
   renderUserList();
 }
-
+  
 setInterval(() => {
   document.getElementById('live-clock').innerText = new Date().toLocaleTimeString('fr-FR', {hour12:false});
 }, 1000);
