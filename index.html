@@ -513,7 +513,7 @@ const ago = c => {
   const d = Math.floor((Date.now() - t) / 864e5);
   return d < 1 ? "Aujourd'hui" : d === 1 ? 'Hier' : d < 7 ? `Il y a ${d} jours` : new Date(t).toLocaleDateString('fr-FR', {day:'numeric', month:'long'});
 };
-
+function cardHtml(c) {
   const k = kindOf(c), photo = k === 'photo', video = k === 'video', media = photo || video;
   const img = photo ? c.url : video ? poster(c.url) : '';
   const top = media ? `<div class="thumb">${img ? `<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}${video ? '<span class="play"><i class="fas fa-play"></i></span>' : ''}</div>` : '';
