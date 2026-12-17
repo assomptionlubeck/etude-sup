@@ -506,24 +506,72 @@ const poster = url => {
   return '';
 };
 
-function cardHtml(c) {
-const kindOf = c => c.type === 'photo' ? 'photo' : (c.type === 'video' || !!embedUrl(c.url) || isVideoFile(c.url)) ? 'video' : 'lien';
+const kindOf = c =>
+    c.type === 'photo' ? 'photo' :
+    (c.type === 'video' || !!embedUrl(c.url) || isVideoFile(c.url))
+        ? 'video' : 'lien';
+
 const ago = c => {
-  const t = parseInt(c.id, 36); if (!(t > 1e12)) return '';
-  const d = Math.floor((Date.now() - t) / 864e5);
-  return d < 1 ? "Aujourd'hui" : d === 1 ? 'Hier' : d < 7 ? `Il y a ${d} jours` : new Date(t).toLocaleDateString('fr-FR', {day:'numeric', month:'long'});
+    const t = parseInt(c.id, 36);
+    if (!(t > 1e12)) return '';
+
+    const d = Math.floor((Date.now() - t) / 864e5);
+
+    return d < 1 ? "Aujourd'hui" :
+        d === 1 ? 'Hier' :
+        d < 7 ? `Il y a ${d} jours` :
+        new Date(t).toLocaleDateString('fr-FR', {
+            day: 'numeric',
+            month: 'long'
+        });
 };
+
 function cardHtml(c) {
-  const k = kindOf(c), photo = k === 'photo', video = k === 'video', media = photo || video;
-  const img = photo ? c.url : video ? poster(c.url) : '';
-  const top = media ? `<div class="thumb">${img ? `<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}${video ? '<span class="play"><i class="fas fa-play"></i></span>' : ''}</div>` : '';
-  const t = parseInt(c.id, 36), fresh = t > 1e12 && Date.now() - t < 7 * 864e5;
-  const meta = `<div class="meta"><span class="kind">${{photo:'Photo', video:'Vidéo', lien:'Lien'}[k]}</span>${fresh ? '<span class="fresh">Nouveau</span>' : ''}<span class="when">${ago(c)}</span></div>`;
-  const inner = `${top}<div class="card-body">${meta}<h3>${esc(c.title)}</h3>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}</div>`;
-  const box = media
-    ? `<div class="card is-media${photo?' is-photo':''}" role="button" tabindex="0" data-id="${esc(c.id)}">${inner}</div>`
-    : `<a class="card is-link" href="${esc(c.url)}" target="_blank" rel="noopener">${inner}<i class="fas fa-arrow-up-right-from-square go" aria-hidden="true"></i></a>`;
-  return `<div class="cardwrap">${box}${canEdit(c.tab) ? `<button class="del" onclick="deleteCard('${esc(c.id)}')" aria-label="Supprimer la case"><i class="fas fa-trash-can"></i></button>` : ''}</div>`;
+    const k = kindOf(c);
+    const photo = k === 'photo';
+    const video = k === 'video';
+    const media = photo || video;
+
+    const img = photo ? c.url : video ? poster(c.url) : '';
+
+    const top = media
+        ? `<div class="thumb">
+            ${img ? `<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+            ${video ? '<span class="play"><i class="fas fa-play"></i></span>' : ''}
+          </div>`
+        : '';
+
+    const t = parseInt(c.id, 36);
+    const fresh = t > 1e12 && Date.now() - t < 7 * 864e5;
+
+    const meta = `<div class="meta">
+        <span class="kind">${{photo:'Photo', video:'Vidéo', lien:'Lien'}[k]}</span>
+        ${fresh ? '<span class="fresh">Nouveau</span>' : ''}
+        <span class="when">${ago(c)}</span>
+    </div>`;
+
+    const inner = `${top}
+        <div class="card-body">
+            ${meta}
+            <h3>${esc(c.title)}</h3>
+            ${c.desc ? `<p>${esc(c.desc)}</p>` : ''}
+        </div>`;
+
+    const box = media
+        ? `<div class="card is-media${photo ? ' is-photo' : ''}"
+             role="button" tabindex="0" data-id="${esc(c.id)}">${inner}</div>`
+        : `<a class="card is-link" href="${esc(c.url)}"
+             target="_blank" rel="noopener">
+             ${inner}
+             <i class="fas fa-arrow-up-right-from-square go"></i>
+           </a>`;
+
+    return `<div class="cardwrap">
+        ${box}
+        ${canEdit(c.tab) ? `<button class="del" onclick="deleteCard('${esc(c.id)}')" aria-label="Supprimer la case">
+            <i class="fas fa-trash-can"></i>
+        </button>` : ''}
+    </div>`;
 }
 
 const player = document.getElementById('player');
